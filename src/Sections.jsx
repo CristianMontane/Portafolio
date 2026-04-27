@@ -1,6 +1,28 @@
 /* About + Timeline + Projects + Footer */
-import React from 'react';
+import React, { useState } from 'react';
 import { Glyph } from './Hero.jsx';
+
+function CompanyMark({ logo, glyph, alt, transparentBg }) {
+  const [failed, setFailed] = useState(false);
+  if (logo && !failed) {
+    return (
+      <div className={`glyph has-logo${transparentBg ? " transparent-bg" : ""}`}>
+        <img
+          className="logo"
+          src={logo}
+          alt={alt}
+          loading="lazy"
+          onError={() => setFailed(true)}
+        />
+      </div>
+    );
+  }
+  return (
+    <div className="glyph">
+      <Glyph name={glyph} size={120} />
+    </div>
+  );
+}
 
 export function Ornament() {
   return (
@@ -114,9 +136,7 @@ export function Timeline({ t }) {
         {t.items.map((item, idx) => (
           <React.Fragment key={idx}>
             <div className="engraving reveal" style={{ animationDelay: `${idx * 80}ms` }}>
-              <div className="glyph">
-                <Glyph name={item.glyph} size={120} />
-              </div>
+              <CompanyMark logo={item.logo} glyph={item.glyph} alt={item.company} transparentBg={item.logoTransparent} />
               <div className="cap">{item.caption}</div>
             </div>
             <div className="spine" aria-hidden="true" />
@@ -132,6 +152,20 @@ function ProjectCard({ p, idx }) {
   return (
     <article className="proj reveal" style={{ transitionDelay: `${idx * 60}ms` }}>
       <div className="num">{romanize(idx + 1)}</div>
+      {p.repo && (
+        <a
+          className="gh-link gh-repo"
+          href={p.repo}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
+          aria-label={`GitHub — ${p.name}`}
+          title={`GitHub — ${p.name}`}>
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.73.5.66 5.57.66 11.84c0 5.01 3.25 9.27 7.76 10.78.57.1.78-.25.78-.55v-1.92c-3.16.69-3.83-1.52-3.83-1.52-.51-1.32-1.26-1.67-1.26-1.67-1.03-.7.08-.69.08-.69 1.14.08 1.74 1.17 1.74 1.17 1.01 1.74 2.66 1.24 3.31.94.1-.73.4-1.24.72-1.52-2.52-.29-5.18-1.26-5.18-5.6 0-1.24.44-2.25 1.17-3.04-.12-.29-.51-1.45.11-3.02 0 0 .96-.31 3.13 1.16.91-.25 1.88-.38 2.85-.38.97 0 1.94.13 2.85.38 2.17-1.47 3.13-1.16 3.13-1.16.62 1.57.23 2.73.11 3.02.73.79 1.17 1.8 1.17 3.04 0 4.35-2.66 5.31-5.19 5.59.41.36.77 1.05.77 2.11v3.13c0 .3.21.65.79.54 4.5-1.51 7.74-5.77 7.74-10.78C23.34 5.57 18.27.5 12 .5z" />
+          </svg>
+        </a>
+      )}
       <div className="frame">
         {p.image
           ? <img className="proj-photo" src={p.image} alt={p.name} loading="lazy" />

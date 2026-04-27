@@ -102,6 +102,50 @@ body {
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; cursor: pointer; }
+
+/* ============================================================
+   Scrollbar — gilded edge of the manuscript
+   ============================================================ */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--gold-deep) transparent;
+}
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+::-webkit-scrollbar-track {
+  background:
+    linear-gradient(90deg,
+      transparent 0,
+      color-mix(in oklab, var(--gold), transparent 88%) 50%,
+      transparent 100%),
+    color-mix(in oklab, var(--bg-deep), transparent 55%);
+  border-left: 1px solid var(--rule);
+}
+::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(180deg,
+      var(--gold-light) 0%,
+      var(--gold) 45%,
+      var(--gold-deep) 100%);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  box-shadow:
+    inset 0 0 0 1px color-mix(in oklab, var(--gold-deep), transparent 40%),
+    inset 0 1px 0 color-mix(in oklab, var(--gold-light), transparent 30%);
+  transition: filter 0.25s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  filter: brightness(1.08) saturate(1.05);
+}
+::-webkit-scrollbar-thumb:active {
+  filter: brightness(0.95);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
 img { max-width: 100%; display: block; }
 
 /* ---------------- Typography utilities ---------------- */
@@ -306,6 +350,54 @@ img { max-width: 100%; display: block; }
   transition: transform .5s cubic-bezier(.6,.2,.2,1.2), opacity .3s ease;
 }
 .mode-toggle:active svg { transform: scale(0.85); }
+
+/* GitHub link — sibling medallion */
+.gh-link {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--gold-deep);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold-deep);
+  position: relative;
+  text-decoration: none;
+  transition: border-color .3s ease, color .3s ease, transform .3s ease, box-shadow .3s ease;
+}
+.gh-link::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in oklab, var(--gold), transparent 65%);
+  pointer-events: none;
+  transition: border-color .3s ease;
+}
+.gh-link:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px color-mix(in oklab, var(--gold), transparent 88%);
+}
+.gh-link:hover::before { border-color: color-mix(in oklab, var(--gold), transparent 40%); }
+.gh-link svg { transition: transform .35s cubic-bezier(.6,.2,.2,1.2); }
+.gh-link:active svg { transform: scale(0.88); }
+
+/* Variant for project cards: smaller, glassy, top-right */
+.gh-link.gh-repo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  z-index: 5;
+  background: color-mix(in oklab, var(--bg-warm), transparent 25%);
+  backdrop-filter: blur(6px) saturate(1.05);
+  -webkit-backdrop-filter: blur(6px) saturate(1.05);
+  box-shadow: 0 2px 10px var(--paper-shadow);
+}
+.gh-link.gh-repo:hover {
+  background: color-mix(in oklab, var(--bg-warm), transparent 10%);
+}
 @media (max-width: 720px) {
   .topnav { padding: 14px 20px; }
   .topnav nav { display: none; }
@@ -871,6 +963,7 @@ html[data-palette="museum"] .chamber .floor { opacity: 0.4; }
 .engraving {
   position: relative;
   border: 1px solid var(--rule);
+  border-radius: 14px;
   background:
     repeating-linear-gradient(135deg,
       color-mix(in oklab, var(--ink), transparent 92%) 0 1px,
@@ -887,6 +980,7 @@ html[data-palette="museum"] .chamber .floor { opacity: 0.4; }
   content: "";
   position: absolute; inset: 8px;
   border: 1px solid color-mix(in oklab, var(--gold), transparent 55%);
+  border-radius: 10px;
 }
 .engraving .glyph {
   width: 72%;
@@ -899,6 +993,24 @@ html[data-palette="museum"] .chamber .floor { opacity: 0.4; }
   background: color-mix(in oklab, var(--bg-warm), transparent 30%);
 }
 .engraving .glyph svg { width: 60%; height: 60%; color: var(--gold-deep); }
+.engraving .glyph.has-logo {
+  background: color-mix(in oklab, var(--bg-warm), transparent 10%);
+  padding: 14%;
+  overflow: hidden;
+}
+.engraving .glyph .logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+/* Strip the white background of a flat logo by blending with a light disk */
+.engraving .glyph.transparent-bg .logo {
+  mix-blend-mode: multiply;
+}
+html[data-mode="dark"] .engraving .glyph.transparent-bg {
+  background: #efe1c4;
+}
 .engraving .cap {
   position: absolute;
   bottom: 14px; left: 14px; right: 14px;

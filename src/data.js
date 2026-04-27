@@ -41,7 +41,7 @@ export const PORTFOLIO_DATA = {
   num: "II.",
   title: "Una",
   title_em: "trayectoria",
-  sub: "Estaciones recorridas, desde el presente hacia el origen. Pasa el cursor o haz clic para leer más.",
+  sub: "Estaciones recorridas, desde el presente hacia el origen.",
   items: [
     {
       role: "Principal AI Engineer",
@@ -51,6 +51,8 @@ export const PORTFOLIO_DATA = {
       duration: "7 meses",
       mode: "Jornada completa",
       glyph: "compass",
+      logo: "assets/img/logos/Konfie.png",
+      logoTransparent: true,
       caption: "FIG. I — La brújula del aprendiz",
       summary: "Arquitectura y despliegue de agentes de IA sobre infraestructura VPS para automatizar procesos empresariales.",
       bullets: [
@@ -68,6 +70,8 @@ export const PORTFOLIO_DATA = {
       duration: "6 meses",
       mode: "Jornada parcial",
       glyph: "vitruvian",
+      logo: "assets/img/logos/Vendly.jpg",
+      logoTransparent: true,
       caption: "FIG. II — Proporción y forma",
       summary: "Definición de arquitectura y pipeline de despliegue para una plataforma de comercio.",
       bullets: [
@@ -85,6 +89,8 @@ export const PORTFOLIO_DATA = {
       duration: "10 meses",
       mode: "Jornada parcial · Liderazgo técnico",
       glyph: "quill",
+      logo: "assets/img/logos/Sitlen.png",
+      logoTransparent: true,
       caption: "FIG. III — La pluma que dirige",
       summary: "Liderazgo de los equipos de frontend y backend, coordinando tareas y asegurando la calidad del producto.",
       bullets: [
@@ -102,6 +108,8 @@ export const PORTFOLIO_DATA = {
       duration: "8 meses",
       mode: "Jornada parcial",
       glyph: "atlas",
+      logo: "assets/img/logos/Sitlen.png",
+      logoTransparent: true,
       caption: "FIG. IV — Atlas de fundamentos",
       summary: "De backend a UI: el oficio completo de construir productos.",
       bullets: [
@@ -127,6 +135,7 @@ export const PORTFOLIO_DATA = {
           tags: ["Python", "OpenCV", "Visión por Computador"],
           ph: "Reconocimiento facial",
           image: "assets/img/projects/computacion-visual.jpg",
+          repo: "https://github.com/CristianMontane/computacion-visual-Daniel",
         },
         {
           name: "Criptografía",
@@ -135,6 +144,7 @@ export const PORTFOLIO_DATA = {
           tags: ["Python", "Algoritmos", "Educativo"],
           ph: "Cifrados clásicos y modernos",
           image: "assets/img/projects/criptografia.jpg",
+          repo: "https://github.com/CristianMontane/Criptografia",
         },
         {
           name: "Objetos perdidos UNAL",
@@ -143,6 +153,7 @@ export const PORTFOLIO_DATA = {
           tags: ["React", "TypeScript"],
           ph: "Plataforma de objetos perdidos",
           image: "assets/img/projects/objetos-perdidos.png",
+          repo: "https://github.com/FindItUnal",
         },
         {
           name: "Algoritmos",
@@ -151,6 +162,7 @@ export const PORTFOLIO_DATA = {
           tags: ["C++", "Algoritmos", "Programación competitiva"],
           ph: "Algoritmos en C++",
           image: "assets/img/projects/algoritmos.png",
+          repo: "https://github.com/CristianMontane",
         },
         {
           name: "Frontend Vendly",
@@ -159,6 +171,7 @@ export const PORTFOLIO_DATA = {
           tags: ["Next.js", "TypeScript", "React", "Tailwind"],
           ph: "Auth OTP",
           image: "assets/img/projects/frontend-vendly.jpg",
+          repo: "https://github.com/CristianMontane/PruebaTecnicaFrontendVendly",
         },
         {
           name: "Caracterización de obras inconclusas",
@@ -167,6 +180,7 @@ export const PORTFOLIO_DATA = {
           tags: ["TypeScript", "React", "Tailwind"],
           ph: "Obras inconclusas · Soacha",
           image: "assets/img/projects/obras-inconclusas.png",
+          repo: "https://github.com/CristianMontane/Proyecto_Caracterizacion_obras_inconclusas",
         },
         {
           name: "Prueba técnica frontend",
@@ -175,6 +189,7 @@ export const PORTFOLIO_DATA = {
           tags: ["C++", "HTML"],
           ph: "Frontend técnico · UNAL",
           image: "assets/img/projects/prueba-tecnica.png",
+          repo: "https://github.com/CristianMontane/PruebaTecnicaFrontendVendly",
         },
         {
           name: "Study Buddy",
@@ -183,6 +198,7 @@ export const PORTFOLIO_DATA = {
           tags: ["Flutter"],
           ph: "App móvil · Inglés",
           image: "assets/img/projects/study-buddy.jpg",
+          repo: "https://github.com/CristianMontane/StudyBuddy",
         },
       ],
     },
@@ -236,7 +252,7 @@ export const PORTFOLIO_DATA = {
       num: "II.",
       title: "A",
       title_em: "path",
-      sub: "Stations along the way, from the present back to the origin. Hover or click any card to read more.",
+      sub: "Stations along the way, from the present back to the origin.",
       items: [
         {
           role: "Principal AI Engineer",
@@ -246,6 +262,8 @@ export const PORTFOLIO_DATA = {
           duration: "7 months",
           mode: "Full time",
           glyph: "compass",
+          logo: "assets/img/logos/Konfie.png",
+          logoTransparent: true,
           caption: "FIG. I — The apprentice's compass",
           summary: "Architecture and deployment of AI agents on VPS infrastructure to automate enterprise processes.",
           bullets: [
@@ -263,6 +281,8 @@ export const PORTFOLIO_DATA = {
           duration: "6 months",
           mode: "Part time",
           glyph: "vitruvian",
+          logo: "assets/img/logos/Vendly.jpg",
+          logoTransparent: true,
           caption: "FIG. II — Proportion and form",
           summary: "Defining the architecture and deployment pipeline for a commerce platform.",
           bullets: [
@@ -280,6 +300,8 @@ export const PORTFOLIO_DATA = {
           duration: "10 months",
           mode: "Part time · Technical leadership",
           glyph: "quill",
+          logo: "assets/img/logos/Sitlen.png",
+          logoTransparent: true,
           caption: "FIG. III — The directing quill",
           summary: "Leading the frontend and backend teams, coordinating tasks and ensuring product quality.",
           bullets: [
@@ -297,6 +319,8 @@ export const PORTFOLIO_DATA = {
           duration: "8 months",
           mode: "Part time",
           glyph: "atlas",
+          logo: "assets/img/logos/Sitlen.png",
+          logoTransparent: true,
           caption: "FIG. IV — Atlas of fundamentals",
           summary: "From backend to UI: the full craft of building products.",
           bullets: [
@@ -322,6 +346,7 @@ export const PORTFOLIO_DATA = {
           tags: ["Python", "OpenCV", "Computer Vision"],
           ph: "Facial recognition",
           image: "assets/img/projects/computacion-visual.jpg",
+          repo: "https://github.com/CristianMontane/computacion-visual-Daniel",
         },
         {
           name: "Cryptography",
@@ -330,6 +355,7 @@ export const PORTFOLIO_DATA = {
           tags: ["Python", "Algorithms", "Educational"],
           ph: "Classical & modern ciphers",
           image: "assets/img/projects/criptografia.jpg",
+          repo: "https://github.com/CristianMontane/Criptografia",
         },
         {
           name: "Lost & Found UNAL",
@@ -338,6 +364,7 @@ export const PORTFOLIO_DATA = {
           tags: ["React", "TypeScript"],
           ph: "Lost & found platform",
           image: "assets/img/projects/objetos-perdidos.png",
+          repo: "https://github.com/FindItUnal",
         },
         {
           name: "Algorithms",
@@ -346,6 +373,7 @@ export const PORTFOLIO_DATA = {
           tags: ["C++", "Algorithms", "Competitive Programming"],
           ph: "C++ algorithms",
           image: "assets/img/projects/algoritmos.png",
+          repo: "https://github.com/CristianMontane",
         },
         {
           name: "Vendly Frontend",
@@ -354,6 +382,7 @@ export const PORTFOLIO_DATA = {
           tags: ["Next.js", "TypeScript", "React", "Tailwind"],
           ph: "OTP auth",
           image: "assets/img/projects/frontend-vendly.jpg",
+          repo: "https://github.com/CristianMontane/PruebaTecnicaFrontendVendly",
         },
         {
           name: "Unfinished works · Soacha",
@@ -362,6 +391,7 @@ export const PORTFOLIO_DATA = {
           tags: ["TypeScript", "React", "Tailwind"],
           ph: "Unfinished works",
           image: "assets/img/projects/obras-inconclusas.png",
+          repo: "https://github.com/CristianMontane/Proyecto_Caracterizacion_obras_inconclusas",
         },
         {
           name: "Frontend tech challenge",
@@ -370,6 +400,7 @@ export const PORTFOLIO_DATA = {
           tags: ["C++", "HTML"],
           ph: "Frontend challenge · UNAL",
           image: "assets/img/projects/prueba-tecnica.png",
+          repo: "https://github.com/CristianMontane/PruebaTecnicaFrontendVendly",
         },
         {
           name: "Study Buddy",
@@ -378,6 +409,7 @@ export const PORTFOLIO_DATA = {
           tags: ["Flutter"],
           ph: "Mobile · English",
           image: "assets/img/projects/study-buddy.jpg",
+          repo: "https://github.com/CristianMontane/StudyBuddy",
         },
       ],
     },
